@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-overlay" id="authOverlay">
+    <form class="auth-card" id="authForm">
+      <h1>Welcome</h1>
+      <p class="muted">Create an email and password to use this calendar. Stored only on this device.</p>
+      <label class="field">
+        <span>Email</span>
+        <input id="emailInput" name="email" type="email" autocomplete="email" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="passwordInput" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit">Continue</button>
+      <p class="muted small">Existing users: enter your saved password. New users: this creates an account locally.</p>
+      <div id="authError" class="error" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <main class="page" id="app" hidden>
+    <header class="topbar">
+      <div>
+        <h1>Yearly Calendar</h1>
+        <p class="muted">Pick a year, click a day, add event + time + color.</p>
+      </div>
+      <div class="controls">
+        <button class="ghost" id="prevYearRange" aria-label="Previous years">&#x2039;</button>
+        <div class="year-input">
+          <label for="startYear">Start year</label>
+          <input type="number" id="startYear" />
+        </div>
+        <button class="ghost" id="nextYearRange" aria-label="Next years">&#x203A;</button>
+        <button class="ghost" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <section id="yearsContainer"></section>
+  </main>
+
+  <div class="modal hidden" id="eventModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <div>
+          <p class="muted" id="modalDate"></p>
+          <h3>Add event</h3>
+        </div>
+        <button class="ghost" id="closeModal" aria-label="Close">&#x2715;</button>
+      </header>
+      <form id="eventForm">
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="eventTitle" required />
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span>Time</span>
+            <input type="time" id="eventTime" />
+          </label>
+          <label class="field">
+            <span>Color</span>
+            <input type="color" id="eventColor" value="#ff4757" />
+          </label>
+        </div>
+        <button type="submit">Save event</button>
+      </form>
+      <div id="existingEvents" class="existing"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

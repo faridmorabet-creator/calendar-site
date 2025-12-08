@@ -195,6 +195,15 @@ body {
   border-radius: 10px;
   font-size: 14px;
 }
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 72px;
+  font-family: inherit;
+}
 
 .two-col {
   display: grid;
@@ -258,6 +267,7 @@ button.ghost {
 .tooltip-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #e5e7eb; }
 .tooltip-text { font-weight: 600; }
 .tooltip-time { color: #d1d5db; font-size: 12px; }
+.tooltip-note { margin-left: 18px; color: #e5e7eb; font-size: 12px; line-height: 1.4; }
 
 .auth-overlay {
   position: fixed;

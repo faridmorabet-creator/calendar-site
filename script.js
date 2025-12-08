@@ -24,6 +24,7 @@
   const eventTitle = document.getElementById('eventTitle');
   const eventTime = document.getElementById('eventTime');
   const eventColor = document.getElementById('eventColor');
+  const eventNote = document.getElementById('eventNote');
   const existingEvents = document.getElementById('existingEvents');
   const closeModalBtn = document.getElementById('closeModal');
 
@@ -145,10 +146,7 @@
     return wrapper;
   }
 
-  const monthNames = [
-    'January','February','March','April','May','June',
-    'July','August','September','October','November','December'
-  ];
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const weekdayNames = ['S','M','T','W','T','F','S'];
 
   function renderMonth(year, month) {
@@ -276,6 +274,12 @@
 
       text.appendChild(title);
       text.appendChild(time);
+      if (evt.note) {
+        const note = document.createElement('div');
+        note.className = 'muted small';
+        note.textContent = evt.note;
+        text.appendChild(note);
+      }
       meta.appendChild(chip);
       meta.appendChild(text);
 
@@ -316,7 +320,7 @@
   });
 
   nextYearRange.addEventListener('click', () => {
-    startYearInput.value = (parseInt(startYearInput.value, 10) || new Date().new Date().getFullYear()) + START_RANGE;
+    startYearInput.value = (parseInt(startYearInput.value, 10) || new Date().getFullYear()) + START_RANGE;
     renderYears();
   });
 
@@ -328,10 +332,11 @@
     const title = eventTitle.value.trim();
     const time = eventTime.value;
     const color = eventColor.value || '#2f80ed';
+    const note = eventNote.value.trim();
     if (!title) return;
 
     const events = getEventsForDay(year, month, day).slice();
-    events.push({ title, time, color });
+    events.push({ title, time, color, note });
     persistEvents(year, month, day, events);
     renderYears();
     closeModal();
@@ -347,45 +352,11 @@
     const title = `<div class="tooltip-title">${monthNames[month]} ${day}, ${year}</div>`;
     const list = events.map((evt) => {
       const time = evt.time || 'Any time';
-      return `<div class="tooltip-item"><span class="tooltip-dot" style="background:${evt.color || '#2f80ed'}"></span><span class="tooltip-text">${evt.title}</span><span class="tooltip-time">${time}</span></div>`;
+      const note = evt.note ? `<div class="tooltip-note">${evt.note}</div>` : '';
+      return `<div class="tooltip-item"><span class="tooltip-dot" style="background:${evt.color || '#2f80ed'}"></span><span class="tooltip-text">${evt.title}</span><span class="tooltip-time">${time}</span>${note}</div>`;
     }).join('');
     return title + list;
   }
-
-  // 🔁 BULK IMPORT HELPER
-  // Call window.bulkImportEvents([...]) from the browser console
-  // Each item: { date: 'YYYY-MM-DD', time: 'HH:MM', title: '...', color: '#hex' }
-  window.bulkImportEvents = function (importList) {
-    if (!state.user) {
-      alert('Log in first before importing events.');
-      return;
-    }
-
-    importList.forEach((item) => {
-      if (!item.date || !item.title) return;
-
-      const [yearStr, monthStr, dayStr] = item.date.split('-');
-      const year = parseInt(yearStr, 10);
-      const month = parseInt(monthStr, 10) - 1; // 0–11
-      const day = parseInt(dayStr, 10);
-
-      if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) return;
-
-      if (!state.events[year]) state.events[year] = {};
-      if (!state.events[year][month]) state.events[year][month] = {};
-      if (!state.events[year][month][day]) state.events[year][month][day] = [];
-
-      state.events[year][month][day].push({
-        title: item.title,
-        time: item.time || '',
-        color: item.color || '#2f80ed',
-      });
-    });
-
-    saveEvents(state.user, state.events);
-    renderYears();
-    alert('Imported ' + importList.length + ' events!');
-  };
 
   // Auto-login last user
   const lastUser = localStorage.getItem(USER_KEY);

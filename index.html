@@ -64,16 +64,20 @@
             <span>Time</span>
             <input type="time" id="eventTime" />
           </label>
-          <label class="field">
-            <span>Color</span>
-            <input type="color" id="eventColor" value="#ff4757" />
-          </label>
-        </div>
-        <button type="submit">Save event</button>
-      </form>
-      <div id="existingEvents" class="existing"></div>
-    </div>
+        <label class="field">
+          <span>Color</span>
+          <input type="color" id="eventColor" value="#ff4757" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Notes</span>
+        <textarea id="eventNote" rows="3" placeholder="Add details or context"></textarea>
+      </label>
+      <button type="submit">Save event</button>
+    </form>
+    <div id="existingEvents" class="existing"></div>
   </div>
+</div>
 
   <script src="script.js"></script>
 </body>

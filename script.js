@@ -145,7 +145,10 @@
     return wrapper;
   }
 
-  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const monthNames = [
+    'January','February','March','April','May','June',
+    'July','August','September','October','November','December'
+  ];
   const weekdayNames = ['S','M','T','W','T','F','S'];
 
   function renderMonth(year, month) {
@@ -313,7 +316,7 @@
   });
 
   nextYearRange.addEventListener('click', () => {
-    startYearInput.value = (parseInt(startYearInput.value, 10) || new Date().getFullYear()) + START_RANGE;
+    startYearInput.value = (parseInt(startYearInput.value, 10) || new Date().new Date().getFullYear()) + START_RANGE;
     renderYears();
   });
 
@@ -348,6 +351,41 @@
     }).join('');
     return title + list;
   }
+
+  // 🔁 BULK IMPORT HELPER
+  // Call window.bulkImportEvents([...]) from the browser console
+  // Each item: { date: 'YYYY-MM-DD', time: 'HH:MM', title: '...', color: '#hex' }
+  window.bulkImportEvents = function (importList) {
+    if (!state.user) {
+      alert('Log in first before importing events.');
+      return;
+    }
+
+    importList.forEach((item) => {
+      if (!item.date || !item.title) return;
+
+      const [yearStr, monthStr, dayStr] = item.date.split('-');
+      const year = parseInt(yearStr, 10);
+      const month = parseInt(monthStr, 10) - 1; // 0–11
+      const day = parseInt(dayStr, 10);
+
+      if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) return;
+
+      if (!state.events[year]) state.events[year] = {};
+      if (!state.events[year][month]) state.events[year][month] = {};
+      if (!state.events[year][month][day]) state.events[year][month][day] = [];
+
+      state.events[year][month][day].push({
+        title: item.title,
+        time: item.time || '',
+        color: item.color || '#2f80ed',
+      });
+    });
+
+    saveEvents(state.user, state.events);
+    renderYears();
+    alert('Imported ' + importList.length + ' events!');
+  };
 
   // Auto-login last user
   const lastUser = localStorage.getItem(USER_KEY);
